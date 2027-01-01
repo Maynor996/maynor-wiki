@@ -1,0 +1,15 @@
+{
+  "name": "maynor-wiki",
+  "account_id": "1d6a0776f498b7c9655139c212cdd69b",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "maynor.wiki", "custom_domain": true },
+    { "pattern": "www.maynor.wiki", "custom_domain": true }
+  ]
+}

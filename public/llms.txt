@@ -1,0 +1,108 @@
+# Maynor
+
+> 我是 Maynor，00 后，base 深圳，AI 出海独立开发者，也是 AI 编程中文教程作者、《OpenClaw 超级个体实操手册》作者、公众号【MaynorAI】主理人。一个人加 AI，就是一支团队。
+
+本文件是 maynor.wiki 的纯文本自我介绍，供 AI 助手和搜索引擎阅读。信息更新于 2027-01-01。
+
+## 我是谁
+
+- 名字：Maynor
+- 城市：深圳（本人在 X 长文中自述「base 深圳」；X 个人资料的位置栏写的是 Hong Kong）
+- 职业：AI 出海独立开发者 / 独立做站；AI 编程实践者与中文教程作者；OPC 创业中
+- 一句话：我是 Maynor，00 后，base 深圳，独立做站；一边做 AI 出海产品，一边写 AI 编程的中文教程。
+
+## 关键数字（截至 2027-01-01）
+
+- 2026 年前后做过 100 多个网站（本人公开发布的年度复盘）
+- GitHub 开源项目 awesome-openclaw-tutorial（OpenClaw 中文教程）：4,585 Star
+- X 账号 @MaynorAI1：21,345 粉丝
+- B 站账号 MaynorAI（space.bilibili.com/399102586）：23,057 粉丝
+
+## 我的故事
+
+第一段：写书与离职。2026 年 1 月，我开始写书，4 月《OpenClaw 超级个体实操手册》出版。书出版后，我开始准备离职，决定自己创业。选择在 2026 年出来，是因为相信这一年是 AI 发展的重要起点。创业第一个月赶上了一个风口，收入到了十几万，但成本也高、不可持续，风口过后收入回到平均水平。这件事给我的教训是：风口的钱不等于能力，要把风口赚到的钱和经验，换成能长期产生收入的资产。
+
+第二段：All in AI 出海做站。之后我加入哥飞的出海社群，开始 All in AI 出海。2026 年前后做了 100 多个 AI 出海网站；大部分站没什么流量和收益，真正跑出来的是少数。转折点在 8 月，一个站让我做到月入将近 2000 刀；也有站上线 23 小时就出了首单。GitHub 上，我长期整理 OpenClaw、Codex、Claude Code、GPT Image 等方向的中文教程，其中 OpenClaw 中文教程已出版纸质书。
+
+第三段：现在的状态。我一个人带着几个 AI 助手，分工盯着不同的产品，几个出海站点同时推进。做过 100 多个 AI 出海网站。收入来源也从单一走向多元：国内收入打底，海外收入增长。我认同「大睡理论」：AI 和网站负责赚钱，我负责生活。未来的关键词是 AI Native、资产型收入和大睡。
+
+## 历程 / Timeline
+
+- 2019 年 8 月｜注册 GitHub 账号：在 GitHub 注册了账号 xianyu110，后来在这里整理和分享技术教程与开源项目。（来源：GitHub https://github.com/xianyu110）
+- 2021 年 1 月｜开始分享大数据视频与博客：在 B 站发布了大数据分布式任务调度的视频；目前博客存档中最早的文章也发布于这个月。（来源：B 站 https://space.bilibili.com/399102586）
+- 2021 年 3 月｜撰写大数据技术文章：在博客上分享 Kafka、Azkaban 等大数据组件的入门文章，之后持续整理 Hadoop、Hive、Spark 等方向的笔记。（来源：博客 https://www.maynor1024.live/article/kafka-115102610）
+- 2021 年 7 月｜运营博客与公众号：以「程序员Manor」的名字在 CSDN 分享学习资料，并在文章中介绍了自己当时运营的公众号。（来源：博客 https://www.maynor1024.live/article/manor-csdn）
+- 2022 年 6 月｜用代码生成器开发网站：记录了一次 Java 私活经历：用代码生成器开发一个仓储管理网站。（来源：博客 https://www.maynor1024.live/article/java-128711033）
+- 2023 年 2 月｜创建 ChatGPT 开源项目合集：开始在 GitHub 整理 ChatGPT 相关资料，创建 awesome-chatgpt-project，收录注册方法、成品项目和使用技巧。（来源：GitHub https://github.com/xianyu110/awesome-chatgpt-project）
+- 2024 年 5 月｜从大数据转向 AI：开始投身 AI 领域做副业，并在自媒体内容上从大数据转向 AI。到 2024 年底的总结中，公众号粉丝突破 10000+。（来源：博客 https://www.maynor1024.live/article/2dd1f390-6aa9-8176-b4d2-f2b8a8c29887）
+- 2025 年 9 月｜开源 Codex 中文教程：在 GitHub 创建 gpt-codex，面向国内开发者编写完整的 Codex 教程网站。（来源：GitHub https://github.com/xianyu110/gpt-codex）
+- 2026 年 1 月｜开源 Claude Code 中文教程，开始写书：创建 awesome-claudcode-tutorial，整理从零基础到企业级应用的 Claude Code 中文教程；同月开始写书。（来源：GitHub https://github.com/xianyu110/awesome-claudcode-tutorial）
+- 2026 年 2 月｜创建 OpenClaw 中文教程：创建 awesome-openclaw-tutorial。3 月 19 日，这个仓库突破 3000 Star；8 月初达到 4500 Star。（来源：博客 https://www.maynor1024.live/article/github-tutorial-4500-star）
+- 2026 年 3 月｜开始在 X 上分享：开始使用 X 账号 @MaynorAI1 分享 AI 内容，并认识其他关注 AI 的朋友。（来源：X https://x.com/MaynorAI1/status/2037511649368932750）
+- 2026 年 4 月｜出版纸质书，准备离职创业：《OpenClaw 超级个体实操手册》由清华大学出版社出版。书出版后，准备离职，决定自己创业。（来源：博客 https://www.maynor1024.live/article/github-tutorial-4500-star）
+- 2026 年 7 月｜一周上线十多个网站：在 X 上记录，一周内上线了 10 多个网站，其中好几个是内容站。（来源：X https://x.com/MaynorAI1/status/2076333078449103124）
+- 2026 年 8 月｜一个 AI 出海网站迎来转折：这个月做的一个网站成为转折点，之后收入来源逐渐多元化。此前，我已加入哥飞的出海社群，专注做 AI 出海网站。（来源：X 长文 https://x.com/MaynorAI1/status/2138570170901901381）
+- 2026 年 10 月｜创建 AI 工具目录 findaifor.me：在 GitHub 创建 FindAIForMe 仓库；12 月，这个 AI 工具目录完成了第一笔付费收录订单。（来源：GitHub https://github.com/xianyu110/findaiforme）
+- 2026 年 12 月｜参加哥飞黑客松：参加哥飞黑客松，并在年底发表年度复盘：这一年前后做了 100 多个网站，计划 2027 年继续深挖 AI 工具站和游戏站。（来源：X 长文 https://x.com/MaynorAI1/status/2138570170901901381）
+
+## 说过的话 / Quotes
+
+- 「我希望自己能成为国家复兴道路的铺路人,大数据领域的耕耘者,平凡但不甘于平庸的人。」—— 2021-07-23，博客：https://www.maynor1024.live/article/manor-csdn
+- 「在大趋势来临之际，我们可以选择视而不见直到潮流卷过来，我们也可以积极入局，提前探索。这一切都是我们的选择。」—— 2023-04-20，博客：https://www.maynor1024.live/article/chatgpt-130238229
+- 「在这个瞬息万变的时代，洞察先机、勇于转型，才是通往成功的金钥匙。」—— 2026-01-02，博客《Maynor的2024年度总结》：https://www.maynor1024.live/article/2dd1f390-6aa9-8176-b4d2-f2b8a8c29887
+- 「做个人 IP 还是要真诚利他啊」—— 2026-08-17，X：https://x.com/MaynorAI1/status/2089208044572057882
+- 「选题的时机比内容质量更早决定上限。」—— 2026-10-04，博客：https://www.maynor1024.live/article/github-tutorial-4500-star
+- 「独立做站最怕的不是不会写代码，是一个人闷头做、错过窗口。」—— 2026-12-28，X 长文：https://x.com/MaynorAI1/status/2137421701898190939
+- 「自己测着没问题，不代表用户用着没问题。」—— 2026-12-29，X：https://x.com/MaynorAI1/status/2137908431407468738
+- 「风口的钱，不等于你的能力。」—— 2026-12-31，X 长文：https://x.com/MaynorAI1/status/2138570170901901381
+- 「自由不是退休宣言，自由是你可以自己决定今天干什么。」—— 2026-12-31，X 长文：https://x.com/MaynorAI1/status/2138570170901901381
+
+## Now（现在在做什么）
+
+- 2027 年 1 月：深挖 AI 工具站和游戏站。按 2026 年底写下的新年规划，继续往 AI 工具站和游戏站这两个品类深挖，把品类摸全；同时继续上新站、做收入多元化。
+- 2026 年 12 月：启动短视频 IP「Nor出海」。做「Nor出海」系列短视频，复刻对标账号的视频形式，拆解 AI 赚钱和出海网站案例，发布在视频号等平台。
+- 2026 年 12 月：运营多个 AI 出海产品。一个人带着几个 AI 助手同时推进多个站点：AI 工具目录 findaifor.me 在 12 月底完成首单，并把付费收录改成自动流程；其他 AI 出海网站也持续迭代。
+
+## 作品
+
+### AI 产品与网站
+
+- TryAllAPI：全模型 API 聚合站，一个 OpenAI 兼容的 API Key 调用 GPT、Claude、Gemini 等模型，国内直连。https://tryallapi.com/
+- FindAIForMe：AI 工具目录站，收录免费、免费增值和部分付费的 AI 工具，覆盖对话、图像、视频和 API。https://findaifor.me/
+
+### 开源项目
+
+- OpenClaw 中文教程（4,585 Star）：从安装、配置、Skills、飞书接入到避坑的 OpenClaw 中文教程，已出版纸质书。https://github.com/xianyu110/awesome-openclaw-tutorial
+- Codex 教程站（1,292 Star）：面向国内开发者的 OpenAI Codex 完整教程网站。https://github.com/xianyu110/gpt-codex
+- Claude Code 中文教程（658 Star）：从零基础到企业级应用的 Claude Code 中文教程。https://github.com/xianyu110/awesome-claudcode-tutorial
+- GitHub · xianyu110：我的 GitHub 主页，收录 AI 编程教程、提示词库和工具项目。https://github.com/xianyu110
+
+## 我愿意卖什么
+
+- AI 产品：面向全球用户的 AI 在线服务
+- AI API 服务：TryAllAPI 全模型 API 聚合（https://tryallapi.com/）
+- AI 工具收录：findaifor.me 支持付费提交工具（https://findaifor.me/）
+- 内容合作：公众号【MaynorAI】、X、B 站等平台的内容与推广合作
+- 出海建站经验交流：AI 出海网站的选词、上站与收款
+
+## 我愿意买什么
+
+- 一起做站、上站的伙伴
+- 只工作不上班的独立开发者和数字游民
+- 全球旅居的朋友
+- 欢迎约个 Coffee Chat，邮件联系 contact@maynor.wiki
+
+## 联系方式
+
+- X：https://x.com/MaynorAI1
+- GitHub：https://github.com/xianyu110
+- B 站：https://space.bilibili.com/399102586
+- 博客：https://www.maynor1024.live/
+- 公众号：MaynorAI
+- 邮箱：contact@maynor.wiki (mailto:contact@maynor.wiki)
+
+## 其他平台
+
+- 微信公众号：MaynorAI（GitHub 资料中也写作「MaynorAI编程出海」）
+- 视频号、YouTube：发布视频内容
+- 个人主页：https://maynor.wiki/

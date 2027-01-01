@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maynor｜AI 出海独立开发者 · 个人主页</title>
+<meta name="description" content="Maynor，深圳，00 后 AI 出海独立开发者，《OpenClaw 超级个体实操手册》作者，公众号【MaynorAI】主理人。一个人加 AI 做网站、做产品、写内容。">
+<meta name="author" content="Maynor">
+<meta name="theme-color" content="#080807">
+<link rel="canonical" href="https://maynor.wiki/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Maynor">
+<meta property="og:title" content="Maynor｜AI 出海独立开发者">
+<meta property="og:description" content="一个人加 AI，就是一支团队。做 AI 出海网站、AI 工具产品和中文教程。">
+<meta property="og:url" content="https://maynor.wiki/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@MaynorAI1">
+<meta name="twitter:creator" content="@MaynorAI1">
+<meta name="twitter:title" content="Maynor｜AI 出海独立开发者">
+<meta name="twitter:description" content="一个人加 AI，就是一支团队。做 AI 出海网站、AI 工具产品和中文教程。">
+<style>
+:root{
+ --bg:#080807;--fg:#f3f0e8;--muted:#aaa69c;--dim:#817d73;
+ --accent:#dfc99f;--accent-rgb:223,201,159;
+ --line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
+ --sans:Inter,"SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+ --serif:"Instrument Serif","Songti SC","Noto Serif CJK SC","Noto Serif SC",Georgia,serif;
+ --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;
+ --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px;background:var(--bg);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+::selection{background:var(--accent);color:#111}
+.wrap{width:min(1200px,calc(100% - 96px));margin-inline:auto}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.032}
+.grain svg{width:100%;height:100%}
+.mono{font-family:var(--mono)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-feature-settings:"palt" 1,"kern" 1;letter-spacing:-.035em;font-weight:500;line-height:1.2;text-wrap:balance}
+
+.nav{position:sticky;top:0;z-index:50;height:0;padding-top:16px}
+.nav::before{content:'';position:absolute;inset:0 0 auto;height:96px;pointer-events:none;background:linear-gradient(180deg,var(--bg) 0%,rgba(8,8,7,.92) 45%,transparent);opacity:0;transition:opacity .3s}
+.nav.scrolled::before{opacity:1}
+.nav>.nav-inner{position:relative}
+.nav-inner{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 20px;border:1px solid var(--line);border-radius:999px;background:rgba(15,15,13,.72);backdrop-filter:blur(24px) saturate(140%);-webkit-backdrop-filter:blur(24px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.04);transition:background .3s,border-color .3s}
+.nav.scrolled .nav-inner{background:rgba(12,12,10,.82);border-color:var(--line2)}
+.brand{display:flex;align-items:center;gap:11px;font-size:17px;font-weight:600;letter-spacing:-.03em}
+.logo{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:50%;font:italic 23px/1 var(--serif);color:var(--accent);font-weight:400}
+.brand small{font:11px var(--mono);color:var(--dim);letter-spacing:0;margin-left:8px;padding-left:18px;border-left:1px solid var(--line)}
+.links{display:flex;align-items:center;gap:3px}
+.links a{position:relative;padding:9px 16px;border-radius:999px;font-size:13px;color:var(--muted);transition:color .25s,background .25s}
+.links a:hover,.links a.active{color:var(--fg);background:rgba(255,255,255,.06)}
+.links a:last-child{color:var(--bg);background:var(--fg);margin-left:8px}
+.links a:last-child:hover,.links a:last-child.active{background:var(--accent);color:var(--bg)}
+.menu-btn{display:none;width:42px;height:42px;border:1px solid var(--line2);border-radius:50%;background:transparent;color:var(--fg);cursor:pointer;align-items:center;justify-content:center}
+
+.hero{position:relative;isolation:isolate;overflow:hidden;overflow:clip;min-height:900px;max-height:1100px;display:flex;align-items:center;padding:190px 0 90px}
+.hero::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse 65% 60% at 78% 35%,rgba(var(--accent-rgb),.13),transparent 70%),radial-gradient(ellipse 50% 45% at 15% 0%,rgba(255,255,255,.045),transparent 70%)}
+.hero-art{position:absolute;z-index:-1;right:max(-80px,calc((100% - 1200px)/2 - 110px));top:100px;width:650px;height:650px;opacity:.8;pointer-events:none}
+.hero-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:72px}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:13px;color:#d0ccc1;letter-spacing:.04em}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(var(--accent-rgb),.12)}
+.hero-top .mono{font-size:11px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+h1{font-size:clamp(64px,7.6vw,110px);line-height:1.12;letter-spacing:-.065em;font-weight:500}
+h1 .first{display:block;margin-bottom:12px}
+h1 em{margin:0 .08em 0 .12em;font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.055em;font-size:1.08em;color:var(--accent)}
+.grad{display:inline-block;background:linear-gradient(110deg,#f5f1e7 0%,#e6d2aa 30%,#cbb68f 48%,#fff9ec 65%,#e6d2aa 100%);background-size:220% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:shimmer 12s ease-in-out infinite alternate;font-size:.78em;line-height:1.35;letter-spacing:-.055em}
+@keyframes shimmer{to{background-position:100% 0}}
+.hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:48px;margin-top:64px}
+.lead{max-width:590px;color:var(--muted);font-size:17px;line-height:1.95}
+.cta{display:flex;align-items:center;gap:12px;flex-shrink:0;padding-bottom:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:48px;padding:0 23px;border-radius:999px;border:1px solid var(--line2);font-size:14px;transition:transform .35s var(--ease),background .35s,border-color .35s}
+.btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.05)}
+.btn.primary{background:var(--fg);color:#11110f;border-color:var(--fg);font-weight:500}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent)}
+.btn span{transition:transform .35s var(--ease)}
+.btn:hover span{transform:translate(2px,2px)}
+.hero-index{display:flex;justify-content:space-between;align-items:center;margin-top:90px;padding-top:24px;border-top:1px solid var(--line);font:11px/1.6 var(--mono);letter-spacing:.08em;color:var(--dim)}
+.hero-index a:hover{color:var(--fg)}
+
+section{padding:144px 0 0;position:relative}
+.sec-head{display:flex;align-items:center;gap:18px;margin-bottom:56px}
+.sec-head .num{font:12px var(--mono);color:var(--accent);letter-spacing:.05em}
+.sec-head h2{font-size:40px;letter-spacing:-.045em}
+.sec-head::after{content:"";height:1px;background:var(--line);flex:1;margin-left:14px}
+.sec-head .en{font:11px var(--mono);text-transform:uppercase;letter-spacing:.16em;color:var(--dim)}
+
+#stats{padding-top:24px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.spot{position:relative;isolation:isolate;overflow:hidden;--mx:50%;--my:50%}
+.spot::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(var(--accent-rgb),.10),transparent 70%)}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:2;pointer-events:none;opacity:0;transition:opacity .35s;border:1px solid rgba(var(--accent-rgb),.28)}
+.stat{padding:42px 32px 38px;border-right:1px solid var(--line)}
+.stat:first-child{padding-left:0}.stat:last-child{border-right:0}
+.stat .v{font-size:clamp(44px,4.6vw,66px);font-weight:400;letter-spacing:-.065em;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .v .suffix{font-family:var(--serif);color:var(--accent);font-size:.7em;margin-left:3px}
+.stat .k{margin-top:22px;font-size:14px;color:#dedad0}
+.stat .s{margin-top:5px;font:11px/1.7 var(--mono);color:var(--dim)}
+.note{font-size:12px;color:var(--dim);margin-top:18px}
+
+.about{display:grid;grid-template-columns:340px 1fr;gap:100px;align-items:start}
+.id-card{position:sticky;top:112px;padding:36px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}
+.avatar{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(var(--accent-rgb),.3);font:italic 42px var(--serif);color:var(--accent);margin-bottom:28px;background:radial-gradient(circle at 30% 20%,rgba(var(--accent-rgb),.16),transparent 70%)}
+.id-card h3{font-size:23px}
+.role{font-size:13px;color:var(--muted);margin-top:10px}
+.id-card dl{margin:30px 0 0;font-size:14px;line-height:1.7}
+.id-card dl>div{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:15px 0;border-top:1px solid var(--line)}
+.id-card dl>div:last-child{padding-bottom:0}
+dt{color:var(--dim)}dd{margin:0;color:#dfdbd1}
+.oneliner{font-family:"Songti SC","Noto Serif CJK SC","Noto Serif SC",var(--serif);font-size:30px;line-height:1.6!important;letter-spacing:-.025em;color:var(--fg);margin-bottom:52px!important;text-wrap:pretty}
+.story-item{padding:34px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:38px 1fr;gap:12px}
+.story-item:first-of-type{border-top:1px solid var(--line)}
+.story-item:last-child{padding-bottom:0}
+.story-num{font:11px/2.4 var(--mono);color:var(--accent)}
+.story-item h3{font-size:20px;margin-bottom:16px}
+.story-item p{color:var(--muted);font-size:16px;line-height:2}
+
+#now .layout{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;padding:0;margin:0}
+#now li{border-top:1px solid var(--line2);padding:30px 28px 36px;background:linear-gradient(180deg,rgba(255,255,255,.035),transparent 85%);min-height:270px}
+#now time{display:flex;align-items:center;justify-content:space-between;font:12px var(--mono);color:var(--accent)}
+#now h3{font-size:23px;margin:52px 0 18px;line-height:1.4}
+#now p{font-size:14px;color:var(--muted);line-height:1.9}
+
+.featured{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.arrow-box{width:44px;height:44px;border:1px solid var(--line2);border-radius:50%;display:inline-grid;place-items:center;flex:none;position:relative;overflow:hidden;transition:background .4s var(--ease),border-color .4s,color .4s}
+.arrow-box svg{transition:transform .45s var(--ease)}
+a:hover .arrow-box,a:focus-visible .arrow-box{background:var(--accent);border-color:var(--accent);color:#111}
+a:hover .arrow-box .a1,a:focus-visible .arrow-box .a1{transform:translate(28px,-28px)}
+.arrow-box svg{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;transform:translate(0,0)}
+.arrow-box .a2{transform:translate(-28px,28px)}
+a:hover .arrow-box .a2,a:focus-visible .arrow-box .a2{transform:translate(0,0)}
+.feature{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:24px;background:#0e0e0c;padding:10px;transition:border-color .4s,transform .5s var(--ease)}
+.feature:hover{transform:translateY(-4px);border-color:var(--line2)}
+.visual{height:290px;border-radius:16px;position:relative;overflow:hidden;background:#131310;border:1px solid rgba(255,255,255,.04);display:grid;place-items:center}
+.visual::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:36px 36px;-webkit-mask-image:radial-gradient(ellipse,black,transparent 75%);mask-image:radial-gradient(ellipse,black,transparent 75%)}
+.visual svg{width:100%;height:100%;position:relative;transition:transform .8s var(--ease)}
+.feature:hover .visual svg{transform:scale(1.045)}
+.visual-index{position:absolute;left:20px;top:16px;font:11px var(--mono);color:var(--muted);z-index:1}
+.feature-body{padding:32px 24px 24px;display:flex;flex-direction:column;flex:1}
+.feature-title{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.feature h3{font-size:36px;letter-spacing:-.05em}
+.feature p{color:var(--muted);font-size:15px;line-height:1.85;margin:16px 0 30px;max-width:440px}
+.feature .url{margin-top:auto;padding-top:20px;border-top:1px solid var(--line);font:12px var(--mono);color:var(--dim);overflow-wrap:anywhere;transition:color .3s}
+.feature:hover .url{color:var(--accent)}
+.sub-title{display:flex;justify-content:space-between;align-items:center;margin:80px 0 24px;font-size:20px;letter-spacing:-.02em}
+.sub-title span{font:11px var(--mono);letter-spacing:.12em;color:var(--dim)}
+.oss{border-top:1px solid var(--line)}
+.oss-row{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.25fr) 100px 44px;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line);transition:padding .4s var(--ease),background .4s}
+.oss-row .idx{font:11px var(--mono);color:var(--dim)}
+.oss-row h3{font-size:21px;transition:color .3s}
+.oss-row .url{display:block;font:11px/1.6 var(--mono);color:var(--dim);margin-top:8px;overflow-wrap:anywhere}
+.oss-row p{font-size:14px;color:var(--muted);line-height:1.8}
+.stars{font:12px var(--mono);color:var(--muted);text-align:right}
+.oss-row:hover h3{color:var(--accent)}
+.oss-row .arrow-box{width:38px;height:38px}
+
+
+#trade{padding-bottom:120px}
+.trade{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+.panel{padding:40px;border:1px solid var(--line);border-radius:24px;background:#0d0d0b}
+.panel h3{font-size:24px;margin-bottom:28px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.panel h3 small{font:11px var(--mono);color:var(--dim);letter-spacing:.12em;font-weight:400}
+.panel ul{list-style:none;padding:0;margin:0}
+.sell li{display:grid;grid-template-columns:32px 1fr;padding:17px 0;border-top:1px solid var(--line);color:#c9c5ba;font-size:15px;line-height:1.8}
+.sell li:last-child{padding-bottom:0}
+.sell li::before{content:attr(data-n);font:11px/2.45 var(--mono);color:var(--dim)}
+.sell a,.contact a{transition:color .25s}
+.sell a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:5px}
+.sell a:hover{color:var(--accent);text-decoration-color:currentColor}
+.todo{color:var(--dim);font:14px var(--mono)}
+.buy{display:flex;flex-direction:column;background:transparent}
+.buy ul{border-top:1px solid var(--line);padding-top:20px!important}
+
+.contact{margin-top:16px;padding:64px;border:1px solid var(--line);border-radius:24px;background:radial-gradient(ellipse at 100% 0%,rgba(var(--accent-rgb),.12),transparent 55%),#0f0f0c}
+.contact-head{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.contact-head h3{font-size:24px}
+.contact-head .en{font:11px var(--mono);letter-spacing:.12em;color:var(--dim)}
+.email-label{margin-top:56px;font-size:13px;color:var(--dim)}
+.email{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:8px;padding-bottom:48px;border-bottom:1px solid var(--line);font-size:clamp(32px,4.6vw,64px);letter-spacing:-.055em;line-height:1.2;font-weight:400;transition:color .3s}
+.email:hover{color:var(--accent)}
+.email .arrow-box{width:64px;height:64px}
+.email .arrow-box svg{width:24px;height:24px;margin:-12px 0 0 -12px}
+.socials{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;list-style:none;padding:16px 0 0;margin:0}
+.socials li{border-bottom:1px solid var(--line);min-width:0}
+.socials li:nth-last-child(-n+3){border-bottom:0}
+.social{display:flex;flex-direction:column;gap:5px;padding:24px 0;min-width:0}
+.social .label{display:flex;justify-content:space-between;font-size:15px;color:var(--fg)}
+.social .label span{color:var(--dim);transition:transform .35s var(--ease),color .35s}
+a.social:hover .label{color:var(--accent)}
+a.social:hover .label span{color:var(--accent);transform:translate(3px,-3px)}
+.social .url{font:11px/1.7 var(--mono);color:var(--dim);overflow-wrap:anywhere}
+
+footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--dim);font-size:12px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer a:hover{color:var(--fg)}
+.footer-brand{font:italic 80px/1 var(--serif);letter-spacing:-.05em;color:rgba(243,240,232,.12);margin-bottom:36px}
+
+@media(hover:hover) and (pointer:fine){
+ .spot:hover::before,.spot:hover::after{opacity:1}
+ .oss-row:hover{padding-left:12px;padding-right:12px}
+}
+
+a:hover .arrow-box .a1,a:focus-visible .arrow-box .a1{transform:translate(28px,-28px)}
+a:hover .arrow-box .a2,a:focus-visible .arrow-box .a2{transform:translate(0,0)}
+.nowrap{white-space:nowrap}
+
+body.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--delay,0ms)}
+body.js .reveal.in{opacity:1;transform:none}
+
+@media(max-width:1000px){
+ .wrap{width:calc(100% - 64px)}
+ .brand small{display:none}
+ .about{grid-template-columns:280px 1fr;gap:48px}
+ .id-card{padding:28px}
+ .hero-bottom{flex-direction:column;align-items:flex-start;gap:32px}
+ .oss-row{grid-template-columns:32px minmax(0,1fr) 80px 38px;gap:12px 20px}
+ .oss-row p{grid-column:2/4;grid-row:2}
+ .oss-row .arrow-box{grid-column:4;grid-row:1/3}
+ .hero-art{right:-260px;opacity:.5}
+}
+@media(max-width:720px){
+ .wrap{width:calc(100% - 40px)}
+ .nav{top:0;padding-top:10px}
+ .nav-inner{height:56px;padding:0 8px 0 12px}
+ .menu-btn{display:inline-flex}
+ .links{display:none;position:absolute;top:66px;left:0;right:0;padding:10px;flex-direction:column;align-items:stretch;background:rgba(15,15,13,.96);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--line2);border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+ .links.open{display:flex}
+ .links a{padding:14px 16px;border-radius:12px;font-size:15px}
+ .links a:last-child{margin:6px 0 0}
+ .hero{min-height:0;padding:132px 0 40px}
+ .hero-art{width:430px;height:430px;right:-220px;top:70px;opacity:.4}
+ .hero-top{margin-bottom:48px;padding-bottom:20px}
+ .hero-top .mono{display:none}
+ h1{font-size:clamp(30px,8.5vw,58px);line-height:1.2;letter-spacing:-.055em}
+ h1 .first{margin-bottom:10px}
+ h1 em{font-size:inherit}
+ .grad{font-size:.83em;line-height:1.3}
+ .hero-bottom{margin-top:40px;gap:28px}
+ .lead{font-size:15px;line-height:1.95}
+ .cta{width:100%;gap:10px}
+ .cta .btn{flex:1;padding:0 14px;gap:8px}
+ .hero-index{margin-top:56px;padding-top:18px}
+ section{padding-top:96px}
+ #stats{padding-top:24px}
+ .sec-head{margin-bottom:32px;gap:12px}
+ .sec-head h2{font-size:28px}
+ .sec-head::after{margin-left:4px}
+ .sec-head .en{font-size:9px;letter-spacing:.1em}
+ .stats{grid-template-columns:1fr 1fr}
+ .stat,.stat:first-child{padding:28px 18px 26px}
+ .stat:nth-child(odd){padding-left:0}
+ .stat:nth-child(even){padding-right:0;border-right:0}
+ .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .stat .v{font-size:43px}
+ .stat .k{margin-top:14px;font-size:13px}
+ .stat .s{font-size:10px}
+ .about{grid-template-columns:1fr;gap:36px}
+ .id-card{position:static;padding:26px;border-radius:20px}
+ .avatar{width:48px;height:48px;font-size:30px;margin-bottom:18px}
+ .id-card dl{margin-top:22px}
+ .id-card dl>div{padding:11px 0}
+ .oneliner{font-size:22px;line-height:1.7!important;margin-bottom:32px!important}
+ .story-item{grid-template-columns:1fr;gap:8px;padding:28px 0}
+ .story-num{line-height:1.5}
+ .story-item h3{font-size:19px;margin-bottom:12px}
+ .story-item p{font-size:15px;line-height:1.95}
+ #now .layout{grid-template-columns:1fr;gap:12px}
+ #now li{min-height:0;padding:26px 0 28px;background:none}
+ #now h3{margin:18px 0 12px;font-size:21px}
+ .featured,.trade,.socials{grid-template-columns:1fr}
+ .feature{border-radius:20px;padding:8px}
+ .visual{height:210px;border-radius:13px}
+ .feature-body{padding:24px 14px 14px}
+ .feature h3{font-size:29px}
+ .feature p{margin-bottom:24px;font-size:14px}
+ .sub-title{margin-top:56px}
+ .oss-row{grid-template-columns:26px minmax(0,1fr) 36px;gap:10px 12px;padding:24px 0}
+ .oss-row .idx{grid-row:1;align-self:start;padding-top:5px}
+ .oss-row h3{font-size:18px}
+ .oss-row p{grid-column:2/4;grid-row:2;font-size:13px}
+ .stars{grid-column:2;grid-row:3;text-align:left}
+ .stars:empty{display:none}
+ .oss-row .arrow-box{grid-column:3;grid-row:1;width:34px;height:34px;align-self:start}
+
+ #trade{padding-bottom:80px}
+ .panel{padding:28px 22px;border-radius:20px}
+ .panel h3{font-size:21px}
+ .sell li{font-size:14px;grid-template-columns:28px 1fr}
+ .contact{padding:32px 22px 12px;border-radius:20px}
+ .contact-head h3{font-size:21px}
+ .email-label{margin-top:36px}
+ .email{font-size:25px;letter-spacing:-.04em;padding-bottom:30px;gap:10px;overflow-wrap:anywhere}
+ .email .arrow-box{display:none}
+ .socials li,.socials li:nth-last-child(-n+3){border-bottom:1px solid var(--line)}
+ .socials li:last-child{border-bottom:0}
+ .social{padding:18px 0}
+ .footer-brand{font-size:60px;margin-bottom:24px}
+}
+@media(max-width:360px){
+ .grad{white-space:normal}
+ .lead .nowrap{white-space:normal}
+ h1{font-size:30px}
+ .email{font-size:22px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ body.js .reveal,body.js .reveal.in{opacity:1;transform:none}
+}
+
+@media(min-width:721px){
+ .trade{align-items:stretch}
+}
+@media(max-width:720px){
+ .sec-head .en{margin-left:0}
+}
+@media print{
+ .reveal{opacity:1!important;transform:none!important}
+}
+
+/* Final refinements */
+h1,h2,h3{font-feature-settings:normal}
+h1{letter-spacing:-.035em}
+.grad{letter-spacing:-.035em;padding-bottom:.04em}
+.nav{height:auto;padding-bottom:12px;background:transparent;transition:background .3s}
+.nav-inner{background:rgba(13,13,11,.88)}
+.nav.scrolled{background:rgba(8,8,7,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 8px 0 rgba(8,8,7,.75)}
+.nav::before{display:none}
+.hero{padding-top:100px}
+.contact{background:radial-gradient(ellipse at 100% 0%,rgba(var(--accent-rgb),.055),transparent 60%),#0d0d0b}
+.visual{background:radial-gradient(ellipse at 50% 50%,#1a1914,#11110f 75%)}
+.sec-head{align-items:center}
+.sec-head::after{align-self:center}
+@media(min-width:721px){.buy{align-self:start}}
+@media(max-width:720px){
+ .hero{padding-top:62px}
+ .lead .nowrap{white-space:normal}
+ .nav.scrolled{box-shadow:none}
+}
+p,#now p{text-wrap:pretty}
+@media(max-width:720px){
+ .links{background:#11110f;top:64px}
+}
+
+/* History and quotes */
+@media(min-width:721px){
+ .links{gap:0}
+ .links a{padding:9px 11px}
+}
+@media(min-width:721px) and (max-width:900px){
+ .links a{padding:8px 7px;font-size:12px}
+ .brand>span:last-child{display:none}
+ .nav-inner{padding-left:14px}
+}
+.history-intro{color:var(--muted);font-size:17px;margin:-24px 0 48px;max-width:700px}
+.history-year{display:grid;grid-template-columns:180px 1fr;gap:48px;border-top:1px solid var(--line)}
+.history-year:last-child{border-bottom:1px solid var(--line)}
+.history-year-label{position:sticky;top:112px;align-self:start;padding-top:30px;font:400 46px/1.1 var(--serif);letter-spacing:-.03em;color:var(--accent)}
+.history-year ol{list-style:none;margin:0;padding:0}
+.history-item{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:24px;padding:30px 0;border-top:1px solid var(--line)}
+.history-item:first-child{border-top:0}
+.history-item time{font:13px/1.9 var(--mono);color:var(--muted)}
+.history-item h3{font-size:21px;line-height:1.4;margin-bottom:10px}
+.history-item p{color:var(--muted);font-size:15px;line-height:1.9;max-width:680px}
+.history-source,.quote-source{font:12px/1.8 var(--mono);color:var(--dim);transition:color .25s;white-space:nowrap}
+.history-source{padding-top:3px}
+.history-source:hover,.quote-source:hover{color:var(--accent)}
+.quote-source{white-space:normal;text-align:right}
+.quotes{column-count:2;column-gap:16px}
+.quote{display:inline-block;width:100%;break-inside:avoid;vertical-align:top;margin:0 0 16px;padding:30px 34px 26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,.01));transition:border-color .3s}
+.quote:hover{border-color:var(--line2)}
+.quote-mark{display:block;font:400 56px/.8 var(--serif);color:var(--accent);margin-bottom:20px;height:30px}
+.quote blockquote{margin:0 0 28px}
+.quote blockquote p{font-family:"Songti SC","Noto Serif CJK SC","Noto Serif SC",Georgia,serif;font-size:22px;line-height:1.7;letter-spacing:-.015em;color:var(--fg)}
+.quote figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding-top:18px}
+.quote time{font:12px/1.8 var(--mono);color:var(--muted);flex:none}
+@media(max-width:1000px) and (min-width:721px){
+ .history-year{grid-template-columns:120px 1fr;gap:28px}
+ .history-year-label{font-size:38px}
+}
+@media(max-width:720px){
+ .history-intro{font-size:15px;margin:-12px 0 28px}
+ .history-year{grid-template-columns:1fr;gap:0}
+ .history-year-label{position:static;padding:24px 0 0;font-size:38px}
+ .history-item{grid-template-columns:54px minmax(0,1fr);gap:6px 12px;padding:24px 0}
+ .history-item h3{font-size:18px;margin-bottom:8px}
+ .history-item p{font-size:14px}
+ .history-source{grid-column:2;padding-top:2px}
+ .quotes{column-count:1}
+ .quote{padding:24px 22px 20px;border-radius:20px}
+ .quote blockquote{margin-bottom:22px}
+ .quote blockquote p{font-size:19px}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#noise)"/></svg></div>
+<span id="top"></span>
+<header class="nav">
+ <div class="wrap nav-inner">
+  <a class="brand" href="#top" aria-label="Maynor，回到顶部"><span class="logo">M</span><span>Maynor</span><small>maynor.wiki</small></a>
+  <button class="menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 9h14M5 15h14"/></svg></button>
+  <nav class="links" id="navLinks" aria-label="页面导航">
+   <a href="#stats">数字</a><a href="#about">我是谁</a><a href="#timeline">历程</a><a href="#quotes">说过的话</a><a href="#now">Now</a><a href="#works">作品</a><a href="#trade">合作</a><a href="#contact">联系</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+ <div class="hero">
+  <svg class="hero-art" viewBox="0 0 650 650" fill="none" aria-hidden="true">
+   <defs><linearGradient id="hg" x1="100" y1="80" x2="550" y2="580" gradientUnits="userSpaceOnUse"><stop stop-color="#dfc99f" stop-opacity=".35"/><stop offset=".5" stop-color="#dfc99f" stop-opacity=".04"/><stop offset="1" stop-color="#dfc99f" stop-opacity=".2"/></linearGradient></defs>
+   <g stroke="url(#hg)">
+    <circle cx="325" cy="325" r="310"/><circle cx="325" cy="325" r="245"/><circle cx="325" cy="325" r="180"/><circle cx="325" cy="325" r="115"/>
+    <ellipse cx="325" cy="325" rx="320" ry="125" transform="rotate(-35 325 325)"/>
+    <ellipse cx="325" cy="325" rx="320" ry="125" transform="rotate(35 325 325)"/>
+   </g>
+   <circle cx="531" cy="167" r="4" fill="#dfc99f" fill-opacity=".7"/>
+   <circle cx="145" cy="325" r="2.5" fill="#dfc99f" fill-opacity=".5"/>
+  </svg>
+  <div class="wrap">
+   <div class="hero-top"><div class="eyebrow"><span class="dot"></span>深圳 · 00 后 · 独立开发者</div><span class="mono">个人主页 / 2027</span></div>
+   <h1><span class="first">你好，我是<em>Maynor</em>。</span><span class="grad">一个人加 AI，<span class="nowrap">就是一支团队。</span></span></h1>
+   <div class="hero-bottom">
+    <p class="lead">AI 出海独立开发者，<span class="nowrap">《OpenClaw 超级个体实操手册》</span>作者，<span class="nowrap">公众号【MaynorAI】</span>主理人。2026 年做了 100 多个 AI 出海网站，把网站做成能持续产生收入的资产，也把踩过的坑写成中文教程分享出来。</p>
+    <div class="cta"><a class="btn primary" href="#works">看看我的作品 <span aria-hidden="true">↓</span></a><a class="btn" href="#contact">联系我 <span aria-hidden="true">↗</span></a></div>
+   </div>
+   <div class="hero-index"><a href="#stats">向下浏览 ↓</a><a href="/llms.txt">llms.txt ↗</a></div>
+  </div>
+ </div>
+
+ <section id="stats"><div class="wrap">
+  <div class="sec-head reveal"><span class="num">01</span><h2>关键数字</h2><span class="en">By the numbers</span></div>
+  <div class="stats"><div class="stat spot reveal" style="--delay:0ms"><div class="v" aria-label="100+"><span data-count="100" data-comma="0" aria-hidden="true">100</span><span class="suffix">+</span></div><div class="k">2026 年做过的网站</div><div class="s">本人公开复盘</div></div><div class="stat spot reveal" style="--delay:80ms"><div class="v" aria-label="4,585"><span data-count="4585" data-comma="1" aria-hidden="true">4,585</span></div><div class="k">OpenClaw 中文教程 Star</div><div class="s">GitHub · 2027-01-01</div></div><div class="stat spot reveal" style="--delay:160ms"><div class="v" aria-label="21,345"><span data-count="21345" data-comma="1" aria-hidden="true">21,345</span></div><div class="k">X 粉丝</div><div class="s">@MaynorAI1 · 2027-01-01</div></div><div class="stat spot reveal" style="--delay:240ms"><div class="v" aria-label="23,057"><span data-count="23057" data-comma="1" aria-hidden="true">23,057</span></div><div class="k">B 站粉丝</div><div class="s">MaynorAI · 2027-01-01</div></div></div>
+  <p class="note">数字截至 2027 年 1 月 1 日，来自各平台公开数据与本人公开发布的复盘。</p>
+ </div></section>
+
+ <section id="about"><div class="wrap">
+  <div class="sec-head reveal"><span class="num">02</span><h2>我是谁</h2><span class="en">About</span></div>
+  <div class="about">
+   <aside class="id-card spot reveal"><div class="avatar" aria-hidden="true">M</div><h3>Maynor</h3><div class="role">AI 出海独立开发者 · 中文教程作者</div><dl><div><dt>城市</dt><dd>深圳</dd></div><div><dt>身份</dt><dd>00 后创业者 · OPC 创业中</dd></div><div><dt>著作</dt><dd>《OpenClaw 超级个体实操手册》</dd></div><div><dt>公众号</dt><dd>MaynorAI</dd></div></dl></aside>
+   <div class="story"><p class="oneliner reveal">我是 Maynor，00 后，base 深圳，独立做站；一边做 AI 出海产品，一边写 AI 编程的中文教程。</p><div class="story-item reveal"><span class="story-num">01</span><div><h3>写书与离职</h3><p>2026 年 1 月，我开始写书，4 月《OpenClaw 超级个体实操手册》出版。书出版后，我开始准备离职，决定自己创业。选择在 2026 年出来，是因为相信这一年是 AI 发展的重要起点。创业第一个月赶上了一个风口，收入到了十几万，但成本也高、不可持续，风口过后收入回到平均水平。这件事给我的教训是：风口的钱不等于能力，要把风口赚到的钱和经验，换成能长期产生收入的资产。</p></div></div><div class="story-item reveal"><span class="story-num">02</span><div><h3>All in AI 出海做站</h3><p>之后我加入哥飞的出海社群，开始 All in AI 出海。2026 年前后做了 100 多个 AI 出海网站；大部分站没什么流量和收益，真正跑出来的是少数。转折点在 8 月，一个站让我做到月入将近 2000 刀；也有站上线 23 小时就出了首单。GitHub 上，我长期整理 OpenClaw、Codex、Claude Code、GPT Image 等方向的中文教程，其中 OpenClaw 中文教程已出版纸质书。</p></div></div><div class="story-item reveal"><span class="story-num">03</span><div><h3>现在的状态</h3><p>我一个人带着几个 AI 助手，分工盯着不同的产品，几个出海站点同时推进。做过 100 多个 AI 出海网站。收入来源也从单一走向多元：国内收入打底，海外收入增长。我认同「大睡理论」：AI 和网站负责赚钱，我负责生活。未来的关键词是 AI Native、资产型收入和大睡。</p></div></div></div>
+  </div>
+ </div></section>
+
+ <section id="timeline"><div class="wrap">
+  <div class="sec-head reveal"><span class="num">03</span><h2>历程</h2><span class="en">Timeline</span></div>
+  <p class="history-intro reveal">从分享大数据知识开始，到写 AI 教程、出版书，再到独立做 AI 出海网站。</p>
+  <div class="history"><div class="history-year"><h3 class="history-year-label">2019</h3><ol><li class="history-item reveal"><time datetime="2019-08">8 月</time><div><h3>注册 GitHub 账号</h3><p>在 GitHub 注册了账号 xianyu110，后来在这里整理和分享技术教程与开源项目。</p></div><a class="history-source" href="https://github.com/xianyu110" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li></ol></div><div class="history-year"><h3 class="history-year-label">2021</h3><ol><li class="history-item reveal"><time datetime="2021-01">1 月</time><div><h3>开始分享大数据视频与博客</h3><p>在 B 站发布了大数据分布式任务调度的视频；目前博客存档中最早的文章也发布于这个月。</p></div><a class="history-source" href="https://space.bilibili.com/399102586" target="_blank" rel="noopener">B 站 <span aria-hidden="true">↗</span></a></li><li class="history-item reveal"><time datetime="2021-03">3 月</time><div><h3>撰写大数据技术文章</h3><p>在博客上分享 Kafka、Azkaban 等大数据组件的入门文章，之后持续整理 Hadoop、Hive、Spark 等方向的笔记。</p></div><a class="history-source" href="https://www.maynor1024.live/article/kafka-115102610" target="_blank" rel="noopener">博客 <span aria-hidden="true">↗</span></a></li><li class="history-item reveal"><time datetime="2021-07">7 月</time><div><h3>运营博客与公众号</h3><p>以「程序员Manor」的名字在 CSDN 分享学习资料，并在文章中介绍了自己当时运营的公众号。</p></div><a class="history-source" href="https://www.maynor1024.live/article/manor-csdn" target="_blank" rel="noopener">博客 <span aria-hidden="true">↗</span></a></li></ol></div><div class="history-year"><h3 class="history-year-label">2022</h3><ol><li class="history-item reveal"><time datetime="2022-06">6 月</time><div><h3>用代码生成器开发网站</h3><p>记录了一次 Java 私活经历：用代码生成器开发一个仓储管理网站。</p></div><a class="history-source" href="https://www.maynor1024.live/article/java-128711033" target="_blank" rel="noopener">博客 <span aria-hidden="true">↗</span></a></li></ol></div><div class="history-year"><h3 class="history-year-label">2023</h3><ol><li class="history-item reveal"><time datetime="2023-02">2 月</time><div><h3>创建 ChatGPT 开源项目合集</h3><p>开始在 GitHub 整理 ChatGPT 相关资料，创建 awesome-chatgpt-project，收录注册方法、成品项目和使用技巧。</p></div><a class="history-source" href="https://github.com/xianyu110/awesome-chatgpt-project" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li></ol></div><div class="history-year"><h3 class="history-year-label">2024</h3><ol><li class="history-item reveal"><time datetime="2024-05">5 月</time><div><h3>从大数据转向 AI</h3><p>开始投身 AI 领域做副业，并在自媒体内容上从大数据转向 AI。到 2024 年底的总结中，公众号粉丝突破 10000+。</p></div><a class="history-source" href="https://www.maynor1024.live/article/2dd1f390-6aa9-8176-b4d2-f2b8a8c29887" target="_blank" rel="noopener">博客 <span aria-hidden="true">↗</span></a></li></ol></div><div class="history-year"><h3 class="history-year-label">2025</h3><ol><li class="history-item reveal"><time datetime="2025-09">9 月</time><div><h3>开源 Codex 中文教程</h3><p>在 GitHub 创建 gpt-codex，面向国内开发者编写完整的 Codex 教程网站。</p></div><a class="history-source" href="https://github.com/xianyu110/gpt-codex" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li></ol></div><div class="history-year"><h3 class="history-year-label">2026</h3><ol><li class="history-item reveal"><time datetime="2026-01">1 月</time><div><h3>开源 Claude Code 中文教程，开始写书</h3><p>创建 awesome-claudcode-tutorial，整理从零基础到企业级应用的 Claude Code 中文教程；同月开始写书。</p></div><a class="history-source" href="https://github.com/xianyu110/awesome-claudcode-tutorial" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li><li class="history-item reveal"><time datetime="2026-02">2 月</time><div><h3>创建 OpenClaw 中文教程</h3><p>创建 awesome-openclaw-tutorial。3 月 19 日，这个仓库突破 3000 Star；8 月初达到 4500 Star。</p></div><a class="history-source" href="https://www.maynor1024.live/article/github-tutorial-4500-star" target="_blank" rel="noopener">博客 <span aria-hidden="true">↗</span></a></li><li class="history-item reveal"><time datetime="2026-03">3 月</time><div><h3>开始在 X 上分享</h3><p>开始使用 X 账号 @MaynorAI1 分享 AI 内容，并认识其他关注 AI 的朋友。</p></div><a class="history-source" href="https://x.com/MaynorAI1/status/2037511649368932750" target="_blank" rel="noopener">X <span aria-hidden="true">↗</span></a></li><li class="history-item reveal"><time datetime="2026-04">4 月</time><div><h3>出版纸质书，准备离职创业</h3><p>《OpenClaw 超级个体实操手册》由清华大学出版社出版。书出版后，准备离职，决定自己创业。</p></div><a class="history-source" href="https://www.maynor1024.live/article/github-tutorial-4500-star" target="_blank" rel="noopener">博客 <span aria-hidden="true">↗</span></a></li><li class="history-item reveal"><time datetime="2026-07">7 月</time><div><h3>一周上线十多个网站</h3><p>在 X 上记录，一周内上线了 10 多个网站，其中好几个是内容站。</p></div><a class="history-source" href="https://x.com/MaynorAI1/status/2076333078449103124" target="_blank" rel="noopener">X <span aria-hidden="true">↗</span></a></li><li class="history-item reveal"><time datetime="2026-08">8 月</time><div><h3>一个 AI 出海网站迎来转折</h3><p>这个月做的一个网站成为转折点，之后收入来源逐渐多元化。此前，我已加入哥飞的出海社群，专注做 AI 出海网站。</p></div><a class="history-source" href="https://x.com/MaynorAI1/status/2138570170901901381" target="_blank" rel="noopener">X 长文 <span aria-hidden="true">↗</span></a></li><li class="history-item reveal"><time datetime="2026-10">10 月</time><div><h3>创建 AI 工具目录 findaifor.me</h3><p>在 GitHub 创建 FindAIForMe 仓库；12 月，这个 AI 工具目录完成了第一笔付费收录订单。</p></div><a class="history-source" href="https://github.com/xianyu110/findaiforme" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li><li class="history-item reveal"><time datetime="2026-12">12 月</time><div><h3>参加哥飞黑客松</h3><p>参加哥飞黑客松，并在年底发表年度复盘：这一年前后做了 100 多个网站，计划 2027 年继续深挖 AI 工具站和游戏站。</p></div><a class="history-source" href="https://x.com/MaynorAI1/status/2138570170901901381" target="_blank" rel="noopener">X 长文 <span aria-hidden="true">↗</span></a></li></ol></div></div>
+ </div></section>
+
+ <section id="quotes"><div class="wrap">
+  <div class="sec-head reveal"><span class="num">04</span><h2>说过的话</h2><span class="en">Quotes</span></div>
+  <div class="quotes"><figure class="quote spot reveal"><span class="quote-mark" aria-hidden="true">“</span><blockquote><p>我希望自己能成为国家复兴道路的铺路人,大数据领域的耕耘者,平凡但不甘于平庸的人。</p></blockquote><figcaption><time datetime="2021-07-23">2021.07.23</time><a class="quote-source" href="https://www.maynor1024.live/article/manor-csdn" target="_blank" rel="noopener">博客 <span aria-hidden="true">↗</span></a></figcaption></figure><figure class="quote spot reveal"><span class="quote-mark" aria-hidden="true">“</span><blockquote><p>在大趋势来临之际，我们可以选择视而不见直到潮流卷过来，我们也可以积极入局，提前探索。这一切都是我们的选择。</p></blockquote><figcaption><time datetime="2023-04-20">2023.04.20</time><a class="quote-source" href="https://www.maynor1024.live/article/chatgpt-130238229" target="_blank" rel="noopener">博客 <span aria-hidden="true">↗</span></a></figcaption></figure><figure class="quote spot reveal"><span class="quote-mark" aria-hidden="true">“</span><blockquote><p>在这个瞬息万变的时代，洞察先机、勇于转型，才是通往成功的金钥匙。</p></blockquote><figcaption><time datetime="2026-01-02">2026.01.02</time><a class="quote-source" href="https://www.maynor1024.live/article/2dd1f390-6aa9-8176-b4d2-f2b8a8c29887" target="_blank" rel="noopener">博客《Maynor的2024年度总结》 <span aria-hidden="true">↗</span></a></figcaption></figure><figure class="quote spot reveal"><span class="quote-mark" aria-hidden="true">“</span><blockquote><p>做个人 IP 还是要真诚利他啊</p></blockquote><figcaption><time datetime="2026-08-17">2026.08.17</time><a class="quote-source" href="https://x.com/MaynorAI1/status/2089208044572057882" target="_blank" rel="noopener">X <span aria-hidden="true">↗</span></a></figcaption></figure><figure class="quote spot reveal"><span class="quote-mark" aria-hidden="true">“</span><blockquote><p>选题的时机比内容质量更早决定上限。</p></blockquote><figcaption><time datetime="2026-10-04">2026.10.04</time><a class="quote-source" href="https://www.maynor1024.live/article/github-tutorial-4500-star" target="_blank" rel="noopener">博客 <span aria-hidden="true">↗</span></a></figcaption></figure><figure class="quote spot reveal"><span class="quote-mark" aria-hidden="true">“</span><blockquote><p>独立做站最怕的不是不会写代码，是一个人闷头做、错过窗口。</p></blockquote><figcaption><time datetime="2026-12-28">2026.12.28</time><a class="quote-source" href="https://x.com/MaynorAI1/status/2137421701898190939" target="_blank" rel="noopener">X 长文 <span aria-hidden="true">↗</span></a></figcaption></figure><figure class="quote spot reveal"><span class="quote-mark" aria-hidden="true">“</span><blockquote><p>自己测着没问题，不代表用户用着没问题。</p></blockquote><figcaption><time datetime="2026-12-29">2026.12.29</time><a class="quote-source" href="https://x.com/MaynorAI1/status/2137908431407468738" target="_blank" rel="noopener">X <span aria-hidden="true">↗</span></a></figcaption></figure><figure class="quote spot reveal"><span class="quote-mark" aria-hidden="true">“</span><blockquote><p>风口的钱，不等于你的能力。</p></blockquote><figcaption><time datetime="2026-12-31">2026.12.31</time><a class="quote-source" href="https://x.com/MaynorAI1/status/2138570170901901381" target="_blank" rel="noopener">X 长文 <span aria-hidden="true">↗</span></a></figcaption></figure><figure class="quote spot reveal"><span class="quote-mark" aria-hidden="true">“</span><blockquote><p>自由不是退休宣言，自由是你可以自己决定今天干什么。</p></blockquote><figcaption><time datetime="2026-12-31">2026.12.31</time><a class="quote-source" href="https://x.com/MaynorAI1/status/2138570170901901381" target="_blank" rel="noopener">X 长文 <span aria-hidden="true">↗</span></a></figcaption></figure></div>
+ </div></section>
+
+ <section id="now"><div class="wrap">
+  <div class="sec-head reveal"><span class="num">05</span><h2>Now</h2><span class="en">Currently</span></div>
+  <ol class="layout"><li class="spot reveal" style="--delay:0ms"><time datetime="2027-01"><span>2027 年 1 月</span><span aria-hidden="true">01</span></time><h3>深挖 AI 工具站和游戏站</h3><p>按 2026 年底写下的新年规划，继续往 AI 工具站和游戏站这两个品类深挖，把品类摸全；同时继续上新站、做收入多元化。</p></li><li class="spot reveal" style="--delay:90ms"><time datetime="2026-12"><span>2026 年 12 月</span><span aria-hidden="true">02</span></time><h3>启动短视频 IP「Nor出海」</h3><p>做「Nor出海」系列短视频，复刻对标账号的视频形式，拆解 AI 赚钱和出海网站案例，发布在视频号等平台。</p></li><li class="spot reveal" style="--delay:180ms"><time datetime="2026-12"><span>2026 年 12 月</span><span aria-hidden="true">03</span></time><h3>运营多个 AI 出海产品</h3><p>一个人带着几个 AI 助手同时推进多个站点：AI 工具目录 findaifor.me 在 12 月底完成首单，并把付费收录改成自动流程；其他 AI 出海网站也持续迭代。</p></li></ol>
+ </div></section>
+
+ <section id="works"><div class="wrap">
+  <div class="sec-head reveal"><span class="num">06</span><h2>作品</h2><span class="en">Selected works</span></div>
+  <div class="featured"><a class="feature spot reveal" href="https://tryallapi.com/" target="_blank" rel="noopener" style="--delay:0ms"><div class="visual"><span class="visual-index">01</span><svg viewBox="0 0 560 290" fill="none" aria-hidden="true">
+<g stroke="#dfc99f" stroke-opacity=".25">
+<path d="M100 145H190C225 145 215 65 255 65H330"/>
+<path d="M190 145H330"/>
+<path d="M190 145C225 145 215 225 255 225H330"/>
+<path d="M330 145H390C420 145 410 65 450 65"/>
+<path d="M330 105H400C430 105 420 225 450 225"/>
+</g>
+<circle cx="280" cy="145" r="110" stroke="#dfc99f" stroke-opacity=".08"/>
+<circle cx="280" cy="145" r="78" stroke="#dfc99f" stroke-opacity=".12" stroke-dasharray="2 6"/>
+<rect x="224" y="100" width="112" height="90" rx="18" fill="#191813" stroke="#dfc99f" stroke-opacity=".5"/>
+<text x="280" y="153" text-anchor="middle" fill="#dfc99f" font-family="Georgia,serif" font-size="34" font-style="italic">{ }</text>
+<g fill="#11110f" stroke="#dfc99f" stroke-opacity=".4">
+<circle cx="96" cy="145" r="22"/>
+<rect x="345" y="45" width="130" height="40" rx="20"/>
+<rect x="365" y="125" width="110" height="40" rx="20"/>
+<rect x="345" y="205" width="130" height="40" rx="20"/>
+</g>
+<path d="M88 145h16M96 137v16" stroke="#dfc99f" stroke-width="1.4"/>
+<g fill="#c9c2b2" font-family="monospace" font-size="13" text-anchor="middle">
+<text x="410" y="70">GPT</text><text x="420" y="150">Claude</text><text x="410" y="230">Gemini</text>
+</g>
+<circle cx="190" cy="145" r="3" fill="#dfc99f"/>
+</svg></div><div class="feature-body"><div class="feature-title"><h3>TryAllAPI</h3><span class="arrow-box" aria-hidden="true"><svg class="a1" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15L15 5M6 5h9v9"/></svg><svg class="a2" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15L15 5M6 5h9v9"/></svg></span></div><p>全模型 API 聚合站，一个 OpenAI 兼容的 API Key 调用 GPT、Claude、Gemini 等模型，国内直连。</p><span class="url">https://tryallapi.com/</span></div></a><a class="feature spot reveal" href="https://findaifor.me/" target="_blank" rel="noopener" style="--delay:100ms"><div class="visual"><span class="visual-index">02</span><svg viewBox="0 0 560 290" fill="none" aria-hidden="true">
+<rect x="139" y="40" width="282" height="228" rx="18" fill="#0e0e0c" stroke="#dfc99f" stroke-opacity=".12"/>
+<rect x="126" y="52" width="308" height="200" rx="16" fill="#151511" stroke="#dfc99f" stroke-opacity=".3"/>
+<path d="M126 91H434" stroke="#fff" stroke-opacity=".08"/>
+<g fill="#dfc99f" fill-opacity=".5"><circle cx="145" cy="72" r="3"/><circle cx="157" cy="72" r="3"/><circle cx="169" cy="72" r="3"/></g>
+<rect x="145" y="107" width="270" height="32" rx="8" fill="#0c0c0a" stroke="#fff" stroke-opacity=".08"/>
+<circle cx="164" cy="122" r="5" stroke="#dfc99f" stroke-opacity=".7" stroke-width="1.3"/>
+<path d="M168 126l4 4" stroke="#dfc99f" stroke-opacity=".7" stroke-width="1.3"/>
+<rect x="182" y="121" width="78" height="4" rx="2" fill="#fff" fill-opacity=".18"/>
+<g stroke="#fff" stroke-opacity=".09" fill="#1b1a15">
+<rect x="145" y="153" width="128" height="78" rx="9"/>
+<rect x="287" y="153" width="128" height="78" rx="9"/>
+</g>
+<path d="M164 178l5-11 5 11 11 5-11 5-5 11-5-11-11-5z" transform="translate(0 -2)" stroke="#dfc99f" stroke-opacity=".8" stroke-linejoin="round"/>
+<circle cx="308" cy="181" r="12" stroke="#dfc99f" stroke-opacity=".65"/>
+<path d="M303 181h10M308 176v10" stroke="#dfc99f" stroke-opacity=".65"/>
+<g fill="#fff" fill-opacity=".2">
+<rect x="164" y="207" width="68" height="4" rx="2"/><rect x="164" y="216" width="42" height="3" rx="1.5" fill-opacity=".1"/>
+<rect x="301" y="207" width="72" height="4" rx="2"/><rect x="301" y="216" width="46" height="3" rx="1.5" fill-opacity=".1"/>
+</g>
+<g fill="#191813" stroke="#dfc99f" stroke-opacity=".25">
+<circle cx="91" cy="102" r="25"/><circle cx="470" cy="181" r="25"/>
+</g>
+<path d="M83 102h16M91 94v16M462 181h16" stroke="#dfc99f" stroke-opacity=".65"/>
+</svg></div><div class="feature-body"><div class="feature-title"><h3>FindAIForMe</h3><span class="arrow-box" aria-hidden="true"><svg class="a1" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15L15 5M6 5h9v9"/></svg><svg class="a2" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15L15 5M6 5h9v9"/></svg></span></div><p>AI 工具目录站，收录免费、免费增值和部分付费的 AI 工具，覆盖对话、图像、视频和 API。</p><span class="url">https://findaifor.me/</span></div></a></div>
+  <h3 class="sub-title reveal">开源项目 <span>OPEN SOURCE</span></h3>
+  <div class="oss"><a class="oss-row spot reveal" href="https://github.com/xianyu110/awesome-openclaw-tutorial" target="_blank" rel="noopener"><span class="idx">01</span><div><h3>OpenClaw 中文教程</h3><span class="url">https://github.com/xianyu110/awesome-openclaw-tutorial</span></div><p>从安装、配置、Skills、飞书接入到避坑的 OpenClaw 中文教程，已出版纸质书。</p><span class="stars">★ 4,585</span><span class="arrow-box" aria-hidden="true"><svg class="a1" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15L15 5M6 5h9v9"/></svg><svg class="a2" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15L15 5M6 5h9v9"/></svg></span></a><a class="oss-row spot reveal" href="https://github.com/xianyu110/gpt-codex" target="_blank" rel="noopener"><span class="idx">02</span><div><h3>Codex 教程站</h3><span class="url">https://github.com/xianyu110/gpt-codex</span></div><p>面向国内开发者的 OpenAI Codex 完整教程网站。</p><span class="stars">★ 1,292</span><span class="arrow-box" aria-hidden="true"><svg class="a1" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15L15 5M6 5h9v9"/></svg><svg class="a2" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15L15 5M6 5h9v9"/></svg></span></a><a class="oss-row spot reveal" href="https://github.com/xianyu110/awesome-claudcode-tutorial" target="_blank" rel="noopener"><span class="idx">03</span><div><h3>Claude Code 中文教程</h3><span class="url">https://github.com/xianyu110/awesome-claudcode-tutorial</span></div><p>从零基础到企业级应用的 Claude Code 中文教程。</p><span class="stars">★ 658</span><span class="arrow-box" aria-hidden="true"><svg class="a1" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15L15 5M6 5h9v9"/></svg><svg class="a2" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15L15 5M6 5h9v9"/></svg></span></a><a class="oss-row spot reveal" href="https://github.com/xianyu110" target="_blank" rel="noopener"><span class="idx">04</span><div><h3>GitHub · xianyu110</h3><span class="url">https://github.com/xianyu110</span></div><p>我的 GitHub 主页，收录 AI 编程教程、提示词库和工具项目。</p><span class="stars"></span><span class="arrow-box" aria-hidden="true"><svg class="a1" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15L15 5M6 5h9v9"/></svg><svg class="a2" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15L15 5M6 5h9v9"/></svg></span></a></div>
+ </div></section>
+
+ <section id="trade"><div class="wrap">
+  <div class="sec-head reveal"><span class="num">07</span><h2>合作</h2><span class="en">Collaborate</span></div>
+  <div class="trade">
+   <div class="panel sell spot reveal"><h3>我愿意卖什么 <small>OFFER</small></h3><ul><li data-n="01"><span>AI 产品：面向全球用户的 AI 在线服务</span></li><li data-n="02"><span>AI API 服务：<a href="https://tryallapi.com/" target="_blank" rel="noopener">TryAllAPI</a> 全模型 API 聚合</span></li><li data-n="03"><span>AI 工具收录：<a href="https://findaifor.me/" target="_blank" rel="noopener">findaifor.me</a> 支持付费提交工具</span></li><li data-n="04"><span>内容合作：公众号【MaynorAI】、X、B 站等平台的内容与推广合作</span></li><li data-n="05"><span>出海建站经验交流：AI 出海网站的选词、上站与收款</span></li></ul></div>
+   <div class="panel buy spot reveal"><h3>我愿意买什么 <small>SEEKING</small></h3><ul><li data-n="01"><span>一起做站、上站的伙伴</span></li><li data-n="02"><span>只工作不上班的独立开发者和数字游民</span></li><li data-n="03"><span>全球旅居的朋友</span></li><li data-n="04"><span>欢迎约个 Coffee Chat ☕ 发邮件到 <a href="mailto:contact@maynor.wiki">contact@maynor.wiki</a></span></li></ul></div>
+  </div>
+  <div class="contact spot reveal" id="contact">
+   <div class="contact-head"><h3>联系方式</h3><span class="en">GET IN TOUCH</span></div>
+   <p class="email-label">邮箱</p>
+   <a class="email" href="mailto:contact@maynor.wiki"><span>contact@maynor.wiki</span><span class="arrow-box" aria-hidden="true"><svg class="a1" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15L15 5M6 5h9v9"/></svg><svg class="a2" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15L15 5M6 5h9v9"/></svg></span></a>
+   <ul class="socials"><li><a class="social" href="https://x.com/MaynorAI1" target="_blank" rel="noopener"><span class="label">X<span aria-hidden="true">↗</span></span><span class="url">https://x.com/MaynorAI1</span></a></li><li><a class="social" href="https://github.com/xianyu110" target="_blank" rel="noopener"><span class="label">GitHub<span aria-hidden="true">↗</span></span><span class="url">https://github.com/xianyu110</span></a></li><li><a class="social" href="https://space.bilibili.com/399102586" target="_blank" rel="noopener"><span class="label">B 站<span aria-hidden="true">↗</span></span><span class="url">https://space.bilibili.com/399102586</span></a></li><li><a class="social" href="https://www.maynor1024.live/" target="_blank" rel="noopener"><span class="label">博客<span aria-hidden="true">↗</span></span><span class="url">https://www.maynor1024.live/</span></a></li><li><div class="social"><span class="label">公众号</span><span class="url">MaynorAI</span></div></li></ul>
+  </div>
+ </div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="footer-brand" aria-hidden="true">Maynor.</div>
+ <div class="foot"><div>© 2027 Maynor· <span class="mono">maynor.wiki</span></div><div>给 AI 读的自我介绍：<a href="/llms.txt">/llms.txt</a></div><a href="#top">回到顶部 ↑</a></div>
+</div></footer>
+<script>
+
+(function(){
+ var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+ var desktop=window.matchMedia('(hover: hover) and (pointer: fine)');
+ var header=document.querySelector('.nav');
+ var btn=document.getElementById('menuBtn');
+ var links=document.getElementById('navLinks');
+ function closeMenu(){links.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','打开菜单');}
+ function scrollState(){header.classList.toggle('scrolled',window.scrollY>12);}
+ window.addEventListener('scroll',scrollState,{passive:true});scrollState();
+ btn.addEventListener('click',function(){var open=links.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'关闭菜单':'打开菜单');});
+ links.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
+ document.addEventListener('click',function(e){if(!header.contains(e.target))closeMenu();});
+
+ document.querySelectorAll('.spot').forEach(function(el){
+   el.addEventListener('pointermove',function(e){
+     if(!desktop.matches||reduce.matches)return;
+     var r=el.getBoundingClientRect();
+     el.style.setProperty('--mx',(e.clientX-r.left)+'px');
+     el.style.setProperty('--my',(e.clientY-r.top)+'px');
+   });
+ });
+
+ var navLinks=Array.prototype.slice.call(links.querySelectorAll('a'));
+ if('IntersectionObserver' in window){
+   var navObserver=new IntersectionObserver(function(entries){
+     entries.forEach(function(en){
+       if(en.isIntersecting)navLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id);});
+     });
+   },{rootMargin:'-25% 0px -60% 0px'});
+   ['stats','about','timeline','quotes','now','works','trade','contact'].forEach(function(id){var el=document.getElementById(id);if(el)navObserver.observe(el);});
+ }
+
+ function count(el){
+   var final=Number(el.dataset.count), comma=el.dataset.comma==='1';
+   function fmt(n){return comma?n.toLocaleString('en-US'):String(n);}
+   if(reduce.matches){el.textContent=fmt(final);return;}
+   var start=null;
+   function tick(t){
+     if(start===null)start=t;
+     var p=Math.min((t-start)/1400,1);
+     el.textContent=fmt(Math.round(final*(1-Math.pow(1-p,4))));
+     if(p<1)requestAnimationFrame(tick);else el.textContent=fmt(final);
+   }
+   requestAnimationFrame(tick);
+ }
+
+ if('IntersectionObserver' in window&&!reduce.matches){
+   var reveals=document.querySelectorAll('.reveal');
+   var observer=new IntersectionObserver(function(entries){
+     entries.forEach(function(en){
+       if(en.isIntersecting){en.target.classList.add('in');observer.unobserve(en.target);}
+     });
+   },{threshold:.06,rootMargin:'0px 0px -30px 0px'});
+   reveals.forEach(function(el){observer.observe(el);});
+   document.body.classList.add('js');
+
+   var counter=new IntersectionObserver(function(entries){
+     entries.forEach(function(en){if(en.isIntersecting){count(en.target);counter.unobserve(en.target);}});
+   },{threshold:.5});
+   document.querySelectorAll('[data-count]').forEach(function(el){counter.observe(el);});
+   reduce.addEventListener('change',function(e){
+     if(e.matches){document.body.classList.remove('js');document.querySelectorAll('[data-count]').forEach(function(el){var n=Number(el.dataset.count);el.textContent=el.dataset.comma==='1'?n.toLocaleString('en-US'):String(n);});}
+   });
+ }
+})();
+
+</script>
+</body>
+</html>
